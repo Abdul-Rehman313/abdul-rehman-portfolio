@@ -96,7 +96,7 @@ export function Navbar() {
                 {activeHref === link.href && (
                   <motion.span
                     layoutId="nav-active-pill"
-                    className="absolute inset-0 rounded-full bg-muted"
+                    className="absolute inset-0 rounded-full bg-primary/15 ring-1 ring-primary/40"
                     transition={{ type: "spring", stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -149,7 +149,7 @@ export function Navbar() {
                   }}
                   className={cn(
                     "block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                    activeHref === link.href && "bg-muted text-foreground"
+                    activeHref === link.href && "bg-primary/15 text-foreground"
                   )}
                 >
                   {link.label}

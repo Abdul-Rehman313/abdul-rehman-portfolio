@@ -2,26 +2,54 @@
 
 import { motion } from "motion/react";
 
-import { projects } from "@/lib/data";
+import { otherProjects, projects } from "@/lib/data";
 import { RevealGroup, RevealItem } from "@/components/reveal";
+import { ProjectShowcase } from "@/components/project-showcase";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { TechIcon } from "@/components/tech-icon";
 
 export function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-28 sm:py-32">
-      <RevealGroup>
+    <section id="projects" className="mx-auto max-w-7xl px-6 py-28 sm:py-32">
+      <RevealGroup className="max-w-3xl">
         <RevealItem>
-          <span className="font-mono text-sm text-primary">03 / Projects</span>
+          <span className="font-mono text-sm text-primary">02 / Work</span>
         </RevealItem>
         <RevealItem>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-            Things I&apos;ve shipped.
+          <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+            Selected work.
           </h2>
         </RevealItem>
+        <RevealItem>
+          <p className="mt-5 text-pretty text-lg text-muted-foreground">
+            {projects.length} live products — from a 3D bookstore and a charity
+            CRM to fintech portals, an AI-agent cockpit and a nine-branch
+            restaurant chain. Hover a screen to tilt it, or open the live site.
+          </p>
+        </RevealItem>
+      </RevealGroup>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
+      <div className="mt-24 flex flex-col gap-36 lg:gap-48">
+        {projects.map((project, index) => (
+          <ProjectShowcase key={project.slug} project={project} index={index} />
+        ))}
+      </div>
+
+      <RevealGroup className="mt-40">
+        <RevealItem>
+          <div className="flex items-end justify-between gap-4">
+            <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              More projects
+            </h3>
+            <span className="font-mono text-xs text-muted-foreground">
+              Earlier client work
+            </span>
+          </div>
+        </RevealItem>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {otherProjects.map((project) => (
             <RevealItem key={project.title}>
               <motion.div
                 whileHover={{ y: -6 }}
@@ -32,37 +60,24 @@ export function Projects() {
                   data-cursor-hover
                   className="group h-full transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/5 hover:ring-primary/30"
                 >
-                  <CardContent className="flex h-full flex-col gap-4 p-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <h3 className="text-lg font-semibold transition-colors group-hover:text-primary">
-                          {project.title}
-                        </h3>
-                        <p className="text-sm text-muted-foreground">
-                          {project.subtitle}
-                        </p>
-                      </div>
-                      <span className="shrink-0 whitespace-nowrap font-mono text-xs text-muted-foreground">
-                        {project.period}
-                      </span>
-                    </div>
-
+                  <CardContent className="flex h-full flex-col gap-3 p-6">
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {project.category} · {project.period}
+                    </span>
+                    <h4 className="text-lg font-semibold transition-colors group-hover:text-primary">
+                      {project.title}
+                    </h4>
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {project.description}
                     </p>
-
-                    <ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
-                      {project.bullets.map((bullet) => (
-                        <li key={bullet} className="flex gap-2">
-                          <span className="mt-2 size-1 shrink-0 rounded-full bg-primary" />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+                    <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
                       {project.stack.map((tech) => (
-                        <Badge key={tech} variant="secondary" className="font-normal">
+                        <Badge
+                          key={tech}
+                          variant="secondary"
+                          className="h-6 gap-1.5 px-2.5 font-normal"
+                        >
+                          <TechIcon name={tech} />
                           {tech}
                         </Badge>
                       ))}

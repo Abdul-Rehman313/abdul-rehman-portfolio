@@ -37,7 +37,7 @@ export function Contact() {
     <section id="contact" className="mx-auto max-w-4xl px-6 py-28 sm:py-36">
       <RevealGroup className="text-center">
         <RevealItem>
-          <span className="font-mono text-sm text-primary">05 / Contact</span>
+          <span className="font-mono text-sm text-primary">06 / Contact</span>
         </RevealItem>
         <RevealItem>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-5xl">

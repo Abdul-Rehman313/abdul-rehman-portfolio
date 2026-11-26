@@ -56,7 +56,7 @@ export function Experience() {
     <section id="experience" className="mx-auto max-w-4xl px-6 py-28 sm:py-32">
       <RevealGroup>
         <RevealItem>
-          <span className="font-mono text-sm text-primary">04 / Experience</span>
+          <span className="font-mono text-sm text-primary">05 / Experience</span>
         </RevealItem>
         <RevealItem>
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">

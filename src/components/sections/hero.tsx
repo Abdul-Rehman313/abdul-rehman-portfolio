@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { personalInfo } from "@/lib/data";
 import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { TechIcon, techStyle } from "@/components/tech-icon";
 import { DecryptText } from "@/components/ui/decrypt-text";
 import { Magnetic } from "@/components/magnetic-button";
 import { Button } from "@/components/ui/button";
@@ -78,8 +79,10 @@ export function Hero() {
         {personalInfo.roleTags.map((tag) => (
           <span
             key={tag}
-            className="rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground sm:text-sm"
+            style={techStyle(tag)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground sm:text-sm"
           >
+            <TechIcon name={tag} className="size-3.5 text-(--brand,currentColor)" />
             {tag}
           </span>
         ))}
