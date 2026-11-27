@@ -29,6 +29,7 @@ import {
   siGithub,
   siGoogle,
   siGooglemaps,
+  siGsap,
   siHtml5,
   siJavascript,
   siNestjs,
@@ -44,6 +45,7 @@ import {
   siRedux,
   siSentry,
   siShadcnui,
+  siSharp,
   siSocketdotio,
   siStripe,
   siTailwindcss,
@@ -104,6 +106,8 @@ const brandIcons: Record<string, SimpleIcon> = {
   Python: siPython,
   "Socket.io": siSocketdotio,
   Axios: siAxios,
+  GSAP: siGsap,
+  sharp: siSharp,
 };
 
 const genericIcons: Record<string, LucideIcon> = {

@@ -15,7 +15,7 @@ export const personalInfo = {
 
 export const stats = [
   { label: "Years of experience", value: 3, suffix: "+" },
-  { label: "Shipped projects", value: 9, suffix: "+" },
+  { label: "Shipped projects", value: 10, suffix: "+" },
   { label: "Technologies used", value: 40, suffix: "+" },
 ] as const;
 
@@ -45,6 +45,7 @@ export const skillGroups = [
       "Chakra UI",
       "shadcn/ui",
       "Motion",
+      "GSAP",
       "Three.js",
       "Lenis",
       "Responsive design",
@@ -102,6 +103,7 @@ export const marqueeTech = [
   "Node.js",
   "Three.js",
   "Motion",
+  "GSAP",
   "Tailwind CSS",
   "Chakra UI",
   "Zustand",
@@ -133,14 +135,14 @@ export const services = [
     title: "Marketing & brand websites",
     description:
       "Fast, SEO-friendly sites with cinematic motion that turn visitors into bookings, demos and sign-ups.",
-    examples: ["YUM", "Keel", "Lumrick"],
+    examples: ["DAB Auto Concept", "YUM", "Keel"],
     icon: "sparkles",
   },
   {
     title: "Immersive 3D & interaction",
     description:
       "Real-time WebGL scenes, scroll-driven storytelling and micro-interactions that stay smooth on any device.",
-    examples: ["Lire"],
+    examples: ["Lire", "DAB Auto Concept"],
     icon: "box",
   },
   {
@@ -156,6 +158,8 @@ export type ProjectImages = {
   desktop: string;
   section?: string;
   mobile?: string;
+  /** Overrides the default Home/Inside screenshot switcher. */
+  gallery?: { label: string; src: string }[];
 };
 
 export type Project = {
@@ -173,6 +177,40 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "dab-auto-concept",
+    title: "DAB Auto Concept",
+    tagline: "Luxury car detailing, PPF & ceramic studio",
+    category: "Automotive · Marketing site",
+    url: "https://dab-auto-concept-topaz.vercel.app",
+    description:
+      "Website for DAB Auto Concept, a luxury car detailing, paint protection film and ceramic coating studio in Lahore and Sialkot — built to show the work, price it clearly and turn visits into bookings.",
+    highlights: [
+      "Scroll-driven hero that wipes the same car through 7 stages — dirty, foam, rinse, clean, inspect, polish, shine — animating only clip-path and transforms.",
+      "Service finder that starts from the car's problem, plus full PPF price lists across Spartans, Nanotek, Nanolink and STEK films.",
+      "Gallery of 9 cars and 31 photos, an Instagram wall of fame, and booking & warranty forms that open WhatsApp pre-filled.",
+      "Hand-built for speed: self-hosted GSAP and Lenis, a sharp WebP image pipeline, lazy loading, reduced-motion support and LocalBusiness structured data.",
+    ],
+    stack: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GSAP",
+      "Lenis",
+      "sharp",
+      "WhatsApp",
+      "Vercel",
+    ],
+    images: {
+      desktop: "/projects/dab-desktop.webp",
+      mobile: "/projects/dab-mobile.webp",
+      gallery: [
+        { label: "Before", src: "/projects/dab-desktop.webp" },
+        { label: "After", src: "/projects/dab-shine.webp" },
+        { label: "Services", src: "/projects/dab-services.webp" },
+      ],
+    },
+  },
   {
     slug: "lumrick",
     title: "Lumrick",

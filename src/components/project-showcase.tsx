@@ -33,7 +33,7 @@ export function ProjectShowcase({
   const prefersReducedMotion = usePrefersReducedMotion();
   const reversed = index % 2 === 1;
 
-  const shots = [
+  const shots = project.images.gallery ?? [
     { label: "Home", src: project.images.desktop },
     ...(project.images.section
       ? [{ label: "Inside", src: project.images.section }]
@@ -78,7 +78,7 @@ export function ProjectShowcase({
     >
       <div
         className={cn(
-          "relative lg:col-span-7",
+          "relative min-w-0 lg:col-span-7",
           reversed && "lg:order-2"
         )}
       >
@@ -196,7 +196,7 @@ export function ProjectShowcase({
         )}
       </div>
 
-      <RevealGroup className={cn("lg:col-span-5", reversed && "lg:order-1")}>
+      <RevealGroup className={cn("min-w-0 lg:col-span-5", reversed && "lg:order-1")}>
         <RevealItem>
           <div className="flex items-center gap-4">
             <span
@@ -206,8 +206,8 @@ export function ProjectShowcase({
             >
               {number}
             </span>
-            <span className="h-px flex-1 bg-border" />
-            <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <span className="h-px min-w-6 flex-1 bg-border" />
+            <span className="min-w-0 text-right font-mono text-xs uppercase tracking-wider text-muted-foreground">
               {project.category}
             </span>
           </div>

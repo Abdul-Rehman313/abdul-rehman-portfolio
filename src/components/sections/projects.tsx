@@ -23,9 +23,10 @@ export function Projects() {
         </RevealItem>
         <RevealItem>
           <p className="mt-5 text-pretty text-lg text-muted-foreground">
-            {projects.length} live products — from a 3D bookstore and a charity
-            CRM to fintech portals, an AI-agent cockpit and a nine-branch
-            restaurant chain. Hover a screen to tilt it, or open the live site.
+            {projects.length} live products — from a luxury car-detailing studio,
+            a 3D bookstore and a charity CRM to fintech portals, an AI-agent
+            cockpit and a nine-branch restaurant chain. Hover a screen to tilt
+            it, or open the live site.
           </p>
         </RevealItem>
       </RevealGroup>

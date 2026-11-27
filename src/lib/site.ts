@@ -1,4 +1,4 @@
-import { personalInfo } from "@/lib/data";
+import { personalInfo, projects } from "@/lib/data";
 
 // Vercel injects the project's shortest production domain at build time.
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -9,8 +9,7 @@ export const siteUrl = productionHost
 
 export const siteTitle = `${personalInfo.name} — ${personalInfo.role}`;
 
-export const siteDescription =
-  "Abdul Rehman is a Full-Stack JavaScript Developer building fast, pixel-perfect web apps with React, Next.js and NestJS. Explore 7 live products, skills and experience.";
+export const siteDescription = `Abdul Rehman is a Full-Stack JavaScript Developer building fast, pixel-perfect web apps with React, Next.js and NestJS. Explore ${projects.length} live products, skills and experience.`;
 
 export const siteKeywords = [
   "Abdul Rehman",
@@ -24,6 +23,7 @@ export const siteKeywords = [
   "Frontend Developer",
   "Web Developer Portfolio",
   "Three.js",
+  "GSAP",
   "SaaS Developer",
   "Geekybugs",
 ];
